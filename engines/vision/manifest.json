@@ -1,0 +1,6 @@
+{ "id": "vision", "version": "0.1.0", "apiVersion": "1", "entry": "engine.mjs",
+  "permissions": { "filesystem": [], "network": [], "subprocess": false, "screen": true },
+  "runtime": { "type": "process", "timeoutMs": 10000, "memoryMb": 128 },
+  "tools": [{ "name": "screenshot", "description": "Capture the screen (needs human approval) so the agent can look at it.", "risk": "sensitive",
+    "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+    "outputSchema": { "type": "object", "required": ["bytes"] } }] }
