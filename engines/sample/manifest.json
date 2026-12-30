@@ -1,0 +1,11 @@
+{
+  "id": "sample", "version": "0.1.0", "apiVersion": "1", "entry": "engine.mjs",
+  "permissions": { "filesystem": ["workspace:read"], "network": [], "subprocess": false },
+  "runtime": { "type": "process", "timeoutMs": 5000, "memoryMb": 64 },
+  "tools": [{
+    "name": "text_stats", "description": "Count lines, words and bytes in a workspace text file.", "risk": "read",
+    "pathInputs": ["path"],
+    "inputSchema": { "type": "object", "additionalProperties": false, "required": ["path"], "properties": { "path": { "type": "string" } } },
+    "outputSchema": { "type": "object", "additionalProperties": false, "required": ["lines", "words", "bytes"], "properties": { "lines": { "type": "integer" }, "words": { "type": "integer" }, "bytes": { "type": "integer" } } }
+  }]
+}
