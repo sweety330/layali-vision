@@ -1,0 +1,49 @@
+{
+ "id": "texture",
+ "version": "0.1.0",
+ "apiVersion": "1",
+ "entry": "engine.mjs",
+ "permissions": {
+  "filesystem": [],
+  "network": [],
+  "subprocess": false
+ },
+ "runtime": {
+  "type": "process",
+  "timeoutMs": 5000,
+  "memoryMb": 128
+ },
+ "tools": [
+  {
+   "name": "checker",
+   "description": "Generate a grayscale checkerboard PNG texture.",
+   "risk": "read",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "size",
+     "cell"
+    ],
+    "properties": {
+     "size": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 512
+     },
+     "cell": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+     }
+    }
+   },
+   "outputSchema": {
+    "type": "object",
+    "required": [
+     "width"
+    ]
+   }
+  }
+ ]
+}
