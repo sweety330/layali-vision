@@ -1,0 +1,46 @@
+{
+ "id": "quality",
+ "version": "0.1.0",
+ "apiVersion": "1",
+ "entry": "engine.mjs",
+ "permissions": {
+  "filesystem": [
+   "workspace:read"
+  ],
+  "network": [],
+  "subprocess": false
+ },
+ "runtime": {
+  "type": "process",
+  "timeoutMs": 5000,
+  "memoryMb": 128
+ },
+ "tools": [
+  {
+   "name": "check_json",
+   "description": "Check that a workspace file is valid JSON.",
+   "risk": "read",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    }
+   },
+   "outputSchema": {
+    "type": "object",
+    "required": [
+     "valid"
+    ]
+   },
+   "pathInputs": [
+    "path"
+   ]
+  }
+ ]
+}
