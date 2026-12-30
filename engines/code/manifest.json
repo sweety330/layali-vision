@@ -1,0 +1,51 @@
+{
+ "id": "code",
+ "version": "0.1.0",
+ "apiVersion": "1",
+ "entry": "engine.mjs",
+ "permissions": {
+  "filesystem": [
+   "workspace:read"
+  ],
+  "network": [],
+  "subprocess": false
+ },
+ "runtime": {
+  "type": "process",
+  "timeoutMs": 5000,
+  "memoryMb": 128
+ },
+ "tools": [
+  {
+   "name": "search",
+   "description": "Find lines containing text in a workspace file.",
+   "risk": "read",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "query"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "outputSchema": {
+    "type": "object",
+    "required": [
+     "matches"
+    ]
+   },
+   "pathInputs": [
+    "path"
+   ]
+  }
+ ]
+}
