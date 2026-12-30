@@ -1,0 +1,49 @@
+{
+ "id": "sound",
+ "version": "0.1.0",
+ "apiVersion": "1",
+ "entry": "engine.mjs",
+ "permissions": {
+  "filesystem": [],
+  "network": [],
+  "subprocess": false
+ },
+ "runtime": {
+  "type": "process",
+  "timeoutMs": 5000,
+  "memoryMb": 128
+ },
+ "tools": [
+  {
+   "name": "tone",
+   "description": "Generate a sine-wave sound effect as WAV.",
+   "risk": "read",
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "hz",
+     "ms"
+    ],
+    "properties": {
+     "hz": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 8000
+     },
+     "ms": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 3000
+     }
+    }
+   },
+   "outputSchema": {
+    "type": "object",
+    "required": [
+     "samples"
+    ]
+   }
+  }
+ ]
+}
