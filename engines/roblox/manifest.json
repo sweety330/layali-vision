@@ -1,0 +1,7 @@
+{ "id": "roblox", "version": "0.2.0", "apiVersion": "1", "entry": "engine.mjs",
+  "permissions": { "filesystem": ["workspace:read"], "network": [], "subprocess": false },
+  "runtime": { "type": "process", "timeoutMs": 5000, "memoryMb": 128 },
+  "tools": [{ "name": "from_map", "description": "Convert a map JSON file ({walls:[{position,size}]}, as made by map.maze) into a Luau script that builds it in Roblox Studio.", "risk": "read",
+    "inputSchema": { "type": "object", "additionalProperties": false, "required": ["path"], "properties": { "path": { "type": "string" }, "theme": { "enum": ["stone", "brick", "neon"] }, "floor": { "type": "boolean" }, "spawn": { "type": "boolean" } } },
+    "outputSchema": { "type": "object", "required": ["parts"] },
+    "pathInputs": ["path"] }] }
