@@ -1,0 +1,7 @@
+{ "id": "map", "version": "0.1.0", "apiVersion": "1", "entry": "engine.mjs",
+  "permissions": { "filesystem": [], "network": [], "subprocess": false },
+  "runtime": { "type": "process", "timeoutMs": 5000, "memoryMb": 128 },
+  "tools": [{ "name": "maze", "description": "Generate a 3D maze map as OBJ model plus a JSON list of wall parts. Same seed gives the same map.", "risk": "read",
+    "inputSchema": { "type": "object", "additionalProperties": false, "required": ["width", "height", "seed"],
+      "properties": { "width": { "type": "integer", "minimum": 2, "maximum": 30 }, "height": { "type": "integer", "minimum": 2, "maximum": 30 }, "seed": { "type": "integer", "minimum": 0, "maximum": 1000000 } } },
+    "outputSchema": { "type": "object", "required": ["walls"] } }] }
